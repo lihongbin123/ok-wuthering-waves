@@ -103,8 +103,8 @@ class CultivationTask(DomainTask):
             self.NIGHTMARE_OPTION: True,
         }
         self.config_description = {
-            self.TACET_OPTION: 'Spend Waveplates on the echo set Tacet Suppression once no material row needs them.',
-            self.NIGHTMARE_OPTION: 'Clear the echo set Nightmare Nest. Costs no Waveplates.',
+            self.TACET_OPTION: '在没有材料行需要波片后，用结晶波片刷声骸套装「无音清剿」。',
+            self.NIGHTMARE_OPTION: '清剿声骸套装「噩梦巢穴」，不消耗结晶波片。',
         }
         self._combat_deadline = 0
         self._material_claims = 0

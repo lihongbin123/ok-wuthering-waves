@@ -35,6 +35,10 @@ def _t(context: str, text: str) -> str:
 _ZH_DISPLAY = {
     'Which to Farm': '刷取目标',
     'Cultivation Target': '培养目标',
+    'Ascension Materials': '突破材料',
+    'Skill Materials': '技能材料',
+    'Echo Set Tacet Suppression': '声骸套装·无音清剿',
+    'Echo Set Nightmare Nest': '声骸套装·噩梦巢穴',
 }
 
 
