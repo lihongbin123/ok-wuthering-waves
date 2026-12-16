@@ -209,15 +209,24 @@ def patch_config(out: Path) -> list[str]:
         text = text.replace(anchor, WORKSHOP_OPTION + anchor, 1)
         changes.append("+ workshop option")
 
-    old_global = ("'global_configs': [basic_config_option, key_config_option, "
-                  "char_config_option, monthly_card_config_option],")
-    new_global = ("'global_configs': [basic_config_option, key_config_option, char_config_option, "
-                  "monthly_card_config_option, workshop_autoupdate_config_option],")
-    if old_global in text:
-        text = text.replace(old_global, new_global, 1)
+    # 上游会往 global_configs 里加新选项（如 v3.8.31 的 cloud_config_option），
+    # 所以不能按整行字面量匹配，只在列表末尾追加即可。
+    list_anchor = "'global_configs': ["
+    if list_anchor not in text:
+        raise RuntimeError("config.py 缺少 global_configs 字段")
+    start = text.index(list_anchor) + len(list_anchor)
+    end = text.index("]", start)
+    body = text[start:end]
+    if "workshop_autoupdate_config_option" not in body:
+        stripped = body.rstrip()
+        if not stripped.strip():
+            insert = "workshop_autoupdate_config_option"
+        elif stripped.endswith(","):
+            insert = " workshop_autoupdate_config_option"
+        else:
+            insert = ", workshop_autoupdate_config_option"
+        text = text[:start] + stripped + insert + body[len(stripped):] + text[end:]
         changes.append("global_configs += workshop")
-    elif "workshop_autoupdate_config_option]" not in text:
-        raise RuntimeError("config.py global_configs 锚点不匹配")
 
     if "'custom_tabs'" not in text:
         anchor = "    'global_configs':"
